@@ -109,7 +109,7 @@ CampusSphere/
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/<your-username>/CampusSphere.git
+git clone https://github.com/Stack-Ninja/CampusSphere.git
 cd CampusSphere
 ```
 
