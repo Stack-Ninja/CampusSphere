@@ -1,0 +1,16 @@
+# Core Web Framework & ORM
+Flask==2.3.2
+Flask-Cors==6.0.1
+Flask-SQLAlchemy==3.0.3
+SQLAlchemy==2.0.43
+Werkzeug==2.3.4
+
+# AI Plagiarism Engine, Image Processing & Document Extraction
+scikit-learn==1.9.0
+numpy==2.3.2
+Pillow==12.3.0
+pdfplumber==0.11.10
+pdfminer.six==20260107
+
+# PDF Admit Card Generation
+reportlab==5.0.0

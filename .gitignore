@@ -1,0 +1,70 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Python Bytecode & Caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+build/
+dist/
+develop-eggs/
+eggs/
+parts/
+sdist/
+var/
+wheels/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual Environments
+.venv/
+venv/
+env/
+ENV/
+
+# Local SQLite Databases & Backups (Never commit real/local DB state)
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+backend/campussphere.db
+instance/
+
+# Private & Runtime-Generated Uploads (Preserve directory structure via .gitkeep)
+backend/uploads/assignments/*
+!backend/uploads/assignments/.gitkeep
+backend/uploads/avatars/*
+!backend/uploads/avatars/.gitkeep
+backend/uploads/materials/*
+!backend/uploads/materials/.gitkeep
+backend/uploads/submissions/*
+!backend/uploads/submissions/.gitkeep
+
+# Duplicate Root Legacy Files (Canonical copies live in legacy_backup/)
+/script.js
+/style.css
+
+# Logs, Temporary Files & Scratch Artifacts
+*.log
+logs/
+*.tmp
+*.bak
+scratch/
+browser_evidence/
+browser_sandbox/
+
+# IDE & OS Metadata
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
