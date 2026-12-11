@@ -90,6 +90,7 @@ class FacultyWorkloadAndAllocationsTestCase(unittest.TestCase):
         user_t1 = User.query.filter_by(username='prof_alpha_fw').first()
         if not user_t1:
             user_t1 = User(username='prof_alpha_fw', email='alpha_fw@college.edu', role='teacher', full_name='Prof. Alpha Workload', is_active=True)
+            user_t1.set_password('teacher123')
             db.session.add(user_t1)
             db.session.flush()
             t1_prof = TeacherProfile(user_id=user_t1.id, employee_id='EMP-FW-001', department_id=dept_cse.id, designation='Associate Professor')
@@ -98,14 +99,15 @@ class FacultyWorkloadAndAllocationsTestCase(unittest.TestCase):
             cls.teacher1_id = t1_prof.id
         else:
             cls.teacher1_id = user_t1.teacher_profile.id
-        user_t1.set_password('teacher123')
-        user_t1.is_active = True
+            user_t1.set_password('teacher123')
+            user_t1.is_active = True
         cls.teacher1_username = user_t1.username
 
         # Teacher 2: Isolated faculty for unassigned/unauthorized test
         user_t2 = User.query.filter_by(username='prof_beta_fw').first()
         if not user_t2:
             user_t2 = User(username='prof_beta_fw', email='beta_fw@college.edu', role='teacher', full_name='Prof. Beta Workload', is_active=True)
+            user_t2.set_password('teacher123')
             db.session.add(user_t2)
             db.session.flush()
             t2_prof = TeacherProfile(user_id=user_t2.id, employee_id='EMP-FW-002', department_id=dept_it.id, designation='Assistant Professor')
@@ -114,8 +116,8 @@ class FacultyWorkloadAndAllocationsTestCase(unittest.TestCase):
             cls.teacher2_id = t2_prof.id
         else:
             cls.teacher2_id = user_t2.teacher_profile.id
-        user_t2.set_password('teacher123')
-        user_t2.is_active = True
+            user_t2.set_password('teacher123')
+            user_t2.is_active = True
         cls.teacher2_username = user_t2.username
 
         # 6. Students
