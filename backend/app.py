@@ -42,8 +42,9 @@ def create_app(config_class=Config):
     app.register_blueprint(common_bp)
     app.register_blueprint(module_bp)
 
-    # Initialize tables and seed data
+    # Initialize tables, seed demo data if empty, and apply safe schema migrations
     with app.app_context():
+        db.create_all()
         AcademicService.ensure_academic_schema()
         seed_database()
 

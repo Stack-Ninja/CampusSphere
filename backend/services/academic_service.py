@@ -211,49 +211,52 @@ class AcademicService:
         existing data, backfilling existing records from their related subject.
         """
         target_engine = engine or db.engine
-        with target_engine.connect() as conn:
-            # 1. Inspect assignments table
-            res = conn.execute(db.text("PRAGMA table_info(assignments)")).fetchall()
-            existing_cols = {row[1] for row in res}
+        if target_engine.dialect.name == 'sqlite':
+            with target_engine.connect() as conn:
+                # 1. Inspect assignments table
+                res = conn.execute(db.text("PRAGMA table_info(assignments)")).fetchall()
+                if res:
+                    existing_cols = {row[1] for row in res}
 
-            if 'department_id' not in existing_cols:
-                conn.execute(db.text("ALTER TABLE assignments ADD COLUMN department_id INTEGER"))
-            if 'semester' not in existing_cols:
-                conn.execute(db.text("ALTER TABLE assignments ADD COLUMN semester INTEGER"))
+                    if 'department_id' not in existing_cols:
+                        conn.execute(db.text("ALTER TABLE assignments ADD COLUMN department_id INTEGER"))
+                    if 'semester' not in existing_cols:
+                        conn.execute(db.text("ALTER TABLE assignments ADD COLUMN semester INTEGER"))
 
-            # Backfill assignments from subjects
-            conn.execute(db.text("""
-                UPDATE assignments 
-                SET department_id = (SELECT department_id FROM subjects WHERE subjects.id = assignments.subject_id),
-                    semester = (SELECT semester FROM subjects WHERE subjects.id = assignments.subject_id)
-                WHERE department_id IS NULL OR semester IS NULL
-            """))
+                    # Backfill assignments from subjects
+                    conn.execute(db.text("""
+                        UPDATE assignments 
+                        SET department_id = (SELECT department_id FROM subjects WHERE subjects.id = assignments.subject_id),
+                            semester = (SELECT semester FROM subjects WHERE subjects.id = assignments.subject_id)
+                        WHERE department_id IS NULL OR semester IS NULL
+                    """))
 
-            # 2. Inspect study_materials table
-            res_m = conn.execute(db.text("PRAGMA table_info(study_materials)")).fetchall()
-            existing_cols_m = {row[1] for row in res_m}
+                # 2. Inspect study_materials table
+                res_m = conn.execute(db.text("PRAGMA table_info(study_materials)")).fetchall()
+                if res_m:
+                    existing_cols_m = {row[1] for row in res_m}
 
-            if 'section' not in existing_cols_m:
-                conn.execute(db.text("ALTER TABLE study_materials ADD COLUMN section VARCHAR(10) DEFAULT 'ALL'"))
-            if 'department_id' not in existing_cols_m:
-                conn.execute(db.text("ALTER TABLE study_materials ADD COLUMN department_id INTEGER"))
-            if 'semester' not in existing_cols_m:
-                conn.execute(db.text("ALTER TABLE study_materials ADD COLUMN semester INTEGER"))
+                    if 'section' not in existing_cols_m:
+                        conn.execute(db.text("ALTER TABLE study_materials ADD COLUMN section VARCHAR(10) DEFAULT 'ALL'"))
+                    if 'department_id' not in existing_cols_m:
+                        conn.execute(db.text("ALTER TABLE study_materials ADD COLUMN department_id INTEGER"))
+                    if 'semester' not in existing_cols_m:
+                        conn.execute(db.text("ALTER TABLE study_materials ADD COLUMN semester INTEGER"))
 
-            # Backfill study_materials from subjects
-            conn.execute(db.text("""
-                UPDATE study_materials 
-                SET section = 'ALL' 
-                WHERE section IS NULL
-            """))
-            conn.execute(db.text("""
-                UPDATE study_materials 
-                SET department_id = (SELECT department_id FROM subjects WHERE subjects.id = study_materials.subject_id),
-                    semester = (SELECT semester FROM subjects WHERE subjects.id = study_materials.subject_id)
-                WHERE department_id IS NULL OR semester IS NULL
-            """))
+                    # Backfill study_materials from subjects
+                    conn.execute(db.text("""
+                        UPDATE study_materials 
+                        SET section = 'ALL' 
+                        WHERE section IS NULL
+                    """))
+                    conn.execute(db.text("""
+                        UPDATE study_materials 
+                        SET department_id = (SELECT department_id FROM subjects WHERE subjects.id = study_materials.subject_id),
+                            semester = (SELECT semester FROM subjects WHERE subjects.id = study_materials.subject_id)
+                        WHERE department_id IS NULL OR semester IS NULL
+                    """))
 
-            conn.commit()
+                conn.commit()
 
         # 3. Ensure Academic Sessions for Historical & Future Allocation Management
         from backend.models.academic import AcademicSession

@@ -24,14 +24,16 @@ def seed_database():
     print("Seeding CampusSphere AI database with realistic academic data...")
 
     # 1. Academic Session
-    curr_session = AcademicSession(
-        session_name='2026-2027',
-        is_current=True,
-        start_date=date(2026, 7, 15),
-        end_date=date(2027, 6, 30)
-    )
-    db.session.add(curr_session)
-    db.session.flush()
+    curr_session = AcademicSession.query.filter_by(session_name='2026-2027').first()
+    if not curr_session:
+        curr_session = AcademicSession(
+            session_name='2026-2027',
+            is_current=True,
+            start_date=date(2026, 7, 15),
+            end_date=date(2027, 6, 30)
+        )
+        db.session.add(curr_session)
+        db.session.flush()
 
     # 2. Departments
     dept_cse = Department(code='CSE', name='Computer Science & Engineering')
